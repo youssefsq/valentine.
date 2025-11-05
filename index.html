@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="img/WhatsApp Image 2025-11-05 at 21.25.19_c081d69a.jpg" type="jpg">
+  <link rel="stylesheet" href="style.css">
+  <title>Happy_valentine</title>
+</head>
+<body>
+  <header>
+  <marquee class="marquee">🎉Happy Valentine Day🎉, I Love you ,👨‍🍳 عايز اكل يا ماما</marquee>
+  <div class="fukin">
+    <h2 class="fuva">Happy_Fukin_Valentine Day</h2>
+    <button class="btn" id="click" onclick="playSound()">Click</button>
+    <audio id="mySound" src="audio/WhatsApp Audio 2025-11-05 at 15.52.04_a41397ba.mp3"></audio>
+    <img src="img/images.jpeg">
+    <script>
+      function playSound() {
+        const sound = document.getElementById("mySound");
+        sound.play();
+      }
+    </script>
+    <div class="information">
+      <p dir="ltr">
+        ازيك يا امي كل سنه و انت طيبة يا حبيبتي و تكوني معانا دايما يارب و ربنا ميحرمنيش منك ابدا <span class="span"> و تفضلي تعمللنا الغدا كل يوم </span>  بحبك ❤
+      </p>
+    </div>
+  </div>
+  <h2 class="photo">Photos:</h2>
+  <div class="gallery-grid">
+    <img src="img/WhatsApp Image 2025-11-05 at 16.54.03_27b95409.jpg" class="img" onclick="openImage(this.src)">
+    <img src="img/WhatsApp Image 2025-11-05 at 20.09.17_166ac460.jpg" class="img" onclick="openImage(this.src)">
+    <img src="img/WhatsApp Image 2025-11-05 at 21.25.19_c081d69a.jpg" class="img" onclick="openImage(this.src)">
+  </div>
+  <h2 class="video">video:</h2>
+  <div>
+    <video src="video/VID-20240816-WA0067_001.mp4" class="img" onclick="openVideo(this.src)" muted></video>
+  </div>
+  <!-- overlay -->
+  <div class="overlay" id="overlay" onclick="closeMedia()">
+    <img id="overlayImg" style="display:none; max-width:90%; max-height:90%; border-radius:10px;">
+    <video id="overlayVideo" controls style="display:none; max-width:90%; max-height:90%; border-radius:10px;"></video>
+  </div>
+  
+  <script>
+    const overlay = document.getElementById("overlay");
+    const overlayImg = document.getElementById("overlayImg");
+    const overlayVideo = document.getElementById("overlayVideo");
+  
+    function openImage(src) {
+      overlayImg.src = src;
+      overlayImg.style.display = "block";
+      overlayVideo.style.display = "none";
+      overlay.classList.add("active");
+    }
+  
+    function openVideo(src) {
+      overlayVideo.src = src;
+      overlayVideo.style.display = "block";
+      overlayImg.style.display = "none";
+      overlay.classList.add("active");
+    }
+  
+    function closeMedia() {
+      overlay.classList.remove("active");
+      overlayVideo.pause();
+    }
+  </script>
+          <div class="card">
+            <p class="my_life">Star of My Life</p>
+            <div class="stars" id="starsArea">
+              <!-- stars injected by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          const starsArea = document.getElementById('starsArea');
+          if(!starsArea) { console.error('لا يوجد عنصر #starsArea'); return; }
+        
+          const msgs = ['Happy valentine','كل لحظة معاك غالية','نورك مالي الدنيا','معاك الدنيا أحن','بحبك يا ماما','فين الاكل يا ماما'];
+        
+          for(let i=0;i<30;i++){
+            const s = document.createElement('div');
+            s.className='star';
+            s.style.left = (5 + Math.random()*90) + '%';
+            s.style.top = (5 + Math.random()*85) + '%';
+            const size = 6 + Math.random()*18;
+            s.style.width = size+'px';
+            s.style.height = size+'px';
+            s.addEventListener('click',(e)=>{
+              e.stopPropagation();
+              const msg = msgs[Math.floor(Math.random()*msgs.length)];
+              if(typeof showModal === 'function'){
+                showModal(`<h2 style="color:var(--accent)">نجمة</h2><p style="color:#ddd">${msg}</p>`);
+              } else {
+                alert(msg); // fallback لو showModal مش موجود
+              }
+            });
+            starsArea.appendChild(s);
+          }
+        });
+        </script>
+        
+</header>
+  <script src="https://cdn.jsdelivr.net/npm/js-confetti@0.11.0/dist/js-confetti.browser.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

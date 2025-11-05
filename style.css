@@ -1,0 +1,300 @@
+*{
+  padding: 0;
+  margin: 0;
+}
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap');
+.gallery-grid {
+  display: flex; /* يخلي الصور في صف واحد */
+  overflow-x: auto; /* يخلي التمرير أفقي */
+  gap: 10px; /* مسافة بين الصور */
+  scroll-behavior: smooth; /* يخلي التمرير ناعم */
+}
+.img {
+  height: 100px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  margin-left: 10px;
+  margin-bottom: 10px;
+}
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 999;
+}
+
+.overlay.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.overlay img {
+  width: 50%;
+  max-width: 600px;
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(255,255,255,0.2);
+  animation: zoom 0.3s ease;
+}
+
+@keyframes zoom {
+  from {transform: scale(0.5);}
+  to {transform: scale(1);}
+}
+.fukin{
+  display: flex;
+  justify-content: space-between;
+  margin-left: 10px;
+  margin-top: 10px;
+  font-weight:900;
+}
+.btn{
+  background-color: rgb(194, 51, 51);
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-top: 60px;
+  position: absolute;
+  padding: 10px;
+  padding-right: 220px;
+  font-size: larger;
+  border-radius: 10px;
+  outline: none;
+  font-weight:900;
+}
+.btn:active{
+  background-color: rgb(128, 39, 39);
+}
+.information{
+  position: absolute;
+  margin-top: 130px;
+  font-size: larger;
+  font-weight:600;
+  width: 100%;
+}
+.span{
+  background-color: gold;
+  color: #222;
+  font-weight: 900;
+}
+p{
+  font-weight: 400;
+  width: 50%;
+}
+.marquee{
+  font-size: larger;
+  background-color: rgb(194, 51, 51);
+  color: white;
+  font-weight: 900;
+  padding-bottom: 10px;
+  padding-right: 20px;
+}
+.fukin img{
+  margin-left: 150px;
+  border-radius: 10px;
+  height: 100px;
+  position: absolute;
+  margin-top: 170px;
+}
+.photo{
+  margin-bottom: 10px;
+  margin-left: 10px;
+  margin-top: 280px;
+}
+.gift {
+  position: relative;
+  width: 200px;
+  height: 150px;
+  transform-style: preserve-3d;
+  perspective: 600px;
+  cursor: pointer;
+  margin-top: 100px;
+}
+
+.box, .lid {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  border-radius: 12px;
+
+}
+
+.box {
+  bottom: 0;
+  height: 150px;
+  background: linear-gradient(145deg, #ff3e6c, #ff0048);
+  box-shadow: 0 10px 30px rgba(255,0,80,0.5);
+  margin-top: 100px;
+}
+
+.lid {
+  height: 60px;
+  top: -60px;
+  background: linear-gradient(145deg, #ff658c, #ff005d);
+  transform-origin: bottom;
+  transition: transform 0.7s ease;
+  z-index: 10;
+}
+
+.ribbon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 25px;
+  height: 100%;
+  background: white;
+  border-radius: 5px;
+  z-index: 5;
+}
+
+.gift.open .lid {
+  transform: rotateX(120deg);
+}
+
+/* ضوء عند الفتح */
+.glow {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,0.8), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  filter: blur(30px);
+  z-index: 0;
+}
+
+.gift.open .glow {
+  opacity: 1;
+  animation: pulse 1.5s infinite alternate ease-in-out;
+}
+
+@keyframes pulse {
+  from { transform: translate(-50%, -50%) scale(1); }
+  to { transform: translate(-50%, -50%) scale(1.2); }
+}
+
+/* القلوب */
+.heart {
+  position: fixed;
+  bottom: 50px;
+  font-size: 24px;
+  animation: fly 3s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes fly {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-300px) scale(1.8); }
+}
+
+/* النافذة */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+}
+
+.overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  background: white;
+  color: #333;
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+  max-width: 400px;
+  box-shadow: 0 0 30px rgba(255,255,255,0.4);
+  animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.modal img {
+  width: 100%;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 28px;
+  color: white;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+header{
+  background-image: url("img/WhatsApp\ Image\ 2025-11-05\ at\ 16.54.03_27b95409.jpg");
+  background-repeat: no-repeat;
+  height: 160vh;
+  background-size: cover;
+}
+.stars{
+  height:150px;
+  background:linear-gradient(180deg,#071021 0%, transparent);
+  border-radius:8px;
+  position:relative;
+  overflow:hidden;
+}
+.star{
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  position:absolute;
+  background:linear-gradient(90deg,#fff,#ffd6f0);
+  box-shadow:0 0 10px rgba(255,77,139,0.7);
+  cursor:pointer;
+}
+.my_life{
+  margin-left: 100px;
+  color: white;
+  margin-top: 50px;
+  margin-bottom: 10px;
+  font-weight: 900;
+  font-size: x-large;
+}
+.video{
+  margin-top: 30px;
+  margin-bottom: 10px;
+  margin-left: 10px;
+}
+@media (max-width:768px){
+  .information p{
+    color: white;
+    width: 40%;
+    margin-top: 30px;
+  }
+  .btn{
+    margin-top: 100px;
+  }
+  .fuva{
+    font-size: 28px;
+  }
+}
